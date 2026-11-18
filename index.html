@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<meta name="description" content="Applied AI engineer in Vancouver building agents, retrieval systems and the data pipelines underneath them.">
+<meta property="og:image" content="truenorth_poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #9E9C98;
+    --paper: #E6E3DC;
+    --ink: #1D1C1A;
+    --muted: #66635D;
+    --red: #E2412B;
+    --rule: #C9C5BC;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  img, video { display: block; }
+
+  .deck { max-width: 1280px; margin: 0 auto; padding: 48px 28px 80px; display: grid; gap: 40px; }
+
+  /* A spread is one landscape page of the deck */
+  .spread {
+    position: relative; background: var(--paper); container-type: inline-size;
+    aspect-ratio: 16 / 9; padding: 4.2cqw 4.6cqw;
+    display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(8, 1fr);
+    column-gap: 1.6cqw; row-gap: 1cqw;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Type */
+  .big {
+    margin: 0; color: var(--red); font-weight: 800; text-transform: lowercase;
+    font-size: 7.4cqw; line-height: 0.84; letter-spacing: -0.05em;
+  }
+  .vertical { writing-mode: vertical-rl; font-size: 8.6cqw; justify-self: end; align-self: start; }
+  .num { margin: 0; color: var(--red); font-weight: 800; font-size: 6.2cqw; line-height: 0.9; letter-spacing: -0.04em; }
+  .meta { font-size: max(11px, 0.85cqw); color: var(--muted); line-height: 1.4; }
+  .txt { font-size: max(13px, 1.06cqw); line-height: 1.6; }
+  .txt p { margin: 0 0 0.9em; max-width: 60ch; }
+  .txt .cols { column-count: 2; column-gap: 2.4cqw; }
+  .txt .cols p { break-inside: avoid; }
+  .detail { color: var(--muted); font-size: max(12px, 0.92cqw); line-height: 1.5; margin: 0.4em 0 0; }
+  .detail b { color: var(--ink); font-weight: 600; }
+  .txt a { font-weight: 600; text-underline-offset: 3px; }
+  .caption { font-size: max(12px, 0.95cqw); color: var(--muted); margin: 0 0 0.6cqw; }
+
+  /* Images: black and white, like the template */
+  .ph { position: relative; min-height: 0; }
+  .ph img, .ph video { width: 100%; height: 100%; object-fit: contain; object-position: top left; filter: grayscale(1) contrast(1.06); }
+  .cover .large img { object-fit: cover; }
+  .ph video { object-fit: contain; background: var(--ink); }
+  .ph video.playing { filter: none; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; min-height: 0; }
+  .pair .ph { height: 100%; }
+
+  /* The red dot with circular text */
+  .dot { width: 9cqw; aspect-ratio: 1; position: relative; z-index: 2; }
+  .dot svg { width: 100%; height: 100%; overflow: visible; }
+  .dot text { font-size: 7.4px; letter-spacing: 0.06em; fill: var(--ink); font-family: "Archivo", sans-serif; }
+  .ph .dot { position: absolute; }
+
+  /* ----- Layouts (12 x 8 grid) ----- */
+  /* Cover */
+  .cover .meta { grid-area: 1 / 1 / 2 / 5; }
+  .cover .small { grid-area: 2 / 1 / 4 / 3; }
+  .cover .large { grid-area: 1 / 5 / 8 / 10; }
+  .cover .large .dot { top: -6%; left: -9%; }
+  .cover .vertical { grid-area: 1 / 11 / 9 / 13; }
+  .cover .intro { grid-area: 6 / 1 / 9 / 4; align-self: end; }
+
+  /* About */
+  .about .big { grid-area: 1 / 1 / 4 / 6; }
+  .about .txt { grid-area: 1 / 7 / 6 / 12; }
+  .about .ph { grid-area: 5 / 8 / 9 / 11; }
+  .about .ph .dot { top: -18%; right: -14%; }
+  .about .lonedot { grid-area: 6 / 9 / 9 / 11; align-self: center; justify-self: center; width: 12cqw; }
+  .about .meta { grid-area: 8 / 1 / 9 / 5; align-self: end; }
+
+  /* Project overview: four layouts that rotate, like pages 3 to 6 of the template */
+  .proj .meta { grid-area: 1 / 1 / 2 / 5; }
+  .proj.l0 .big { grid-area: 2 / 1 / 4 / 6; align-self: end; }
+  .proj.l0 .txt { grid-area: 4 / 1 / 9 / 6; padding-top: 1.4cqw; }
+  .proj.l0 .media { grid-area: 2 / 6 / 8 / 12; }
+  .proj.l0 .num { grid-area: 2 / 12 / 4 / 13; }
+
+  .proj.l1 .big { grid-area: 1 / 1 / 3 / 7; }
+  .proj.l1 .media { grid-area: 5 / 1 / 9 / 6; }
+  .proj.l1 .txt { grid-area: 3 / 7 / 9 / 11; align-self: center; }
+  .proj.l1 .num { grid-area: 3 / 11 / 5 / 13; justify-self: end; }
+
+  .proj.l2 .media { grid-area: 1 / 1 / 5 / 8; }
+  .proj.l2 .big { grid-area: 1 / 8 / 4 / 13; }
+  .proj.l2 .num { grid-area: 6 / 1 / 8 / 3; align-self: end; }
+  .proj.l2 .txt { grid-area: 5 / 4 / 9 / 11; align-self: end; }
+  .proj.l2 .meta { grid-area: 8 / 1 / 9 / 3; align-self: end; }
+
+  .proj.l3 .big { grid-area: 2 / 1 / 5 / 6; }
+  .proj.l3 .txt { grid-area: 1 / 7 / 7 / 13; }
+  .proj.l3 .media { grid-area: 5 / 1 / 9 / 7; }
+  .proj.l3 .num { grid-area: 6 / 7 / 8 / 9; align-self: end; }
+
+  /* No screenshot yet: the media area holds a red dot with the status around it */
+  .media.empty { display: grid; place-items: center; }
+  .media.empty .dot { width: 14cqw; }
+
+  /* Case study: concept */
+  .concept .lead { grid-area: 1 / 1 / 4 / 4; }
+  .concept .lead .dot { width: 8cqw; }
+  .concept .ph { grid-area: 3 / 1 / 8 / 3; }
+  .concept .big { grid-area: 1 / 4 / 3 / 10; }
+  .concept .txt { grid-area: 3 / 4 / 9 / 10; padding-top: 1cqw; }
+
+  /* Case study: goal */
+  .goal .big { grid-area: 1 / 1 / 3 / 5; }
+  .goal .ph { grid-area: 3 / 1 / 8 / 7; }
+  .goal .ph .dot { top: -12%; right: -6%; width: 7cqw; }
+  .goal .txt { grid-area: 1 / 9 / 8 / 13; padding-top: 3cqw; }
+  .goal .lonedot { grid-area: 3 / 2 / 8 / 6; place-self: center; width: 16cqw; }
+
+  /* Case study: progress */
+  .progress .big { grid-area: 1 / 1 / 3 / 8; }
+  .progress .txt { grid-area: 3 / 1 / 9 / 6; padding-top: 1cqw; }
+  .progress .pair, .progress .ph.solo { grid-area: 3 / 7 / 8 / 13; }
+
+  /* Case study: outcome */
+  .outcome .vertical { grid-area: 1 / 1 / 8 / 3; justify-self: start; }
+  .outcome .txt { grid-area: 5 / 3 / 9 / 7; align-self: end; }
+  .outcome .ph { grid-area: 1 / 7 / 9 / 13; }
+  .outcome .caption { grid-area: 1 / 3 / 2 / 7; }
+  .outcome .lonedot { grid-area: 2 / 8 / 8 / 12; place-self: center; width: 18cqw; }
+
+  .concept .caption, .goal .caption, .progress .caption { position: absolute; top: 1.8cqw; right: 4.6cqw; }
+
+  /* Experience */
+  .exp .big { grid-area: 1 / 1 / 3 / 9; }
+  .exp .jobs { grid-area: 3 / 1 / 9 / 9; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; align-content: start; padding-top: 1.4cqw; }
+  .exp .jobs h3, .exp .skills h3 { margin: 0; font-size: max(14px, 1.3cqw); letter-spacing: -0.01em; }
+  .exp .skills { grid-area: 3 / 10 / 9 / 13; padding-top: 1.4cqw; }
+  .exp .skills div { margin-bottom: 1.6cqw; }
+  .exp .when { color: var(--red); font-weight: 600; font-size: max(12px, 0.95cqw); margin-bottom: 0.4cqw; }
+  .exp .org { color: var(--muted); margin: 0.2cqw 0 0.6cqw; }
+
+  /* Thank you */
+  .thanks .ph { grid-area: 1 / 1 / 4 / 3; }
+  .thanks .sign { grid-area: 3 / 7 / 7 / 13; display: flex; align-items: center; gap: 1.4cqw; }
+  .thanks .sign .big { font-size: 9.2cqw; }
+  .thanks .sign .dot { width: 5cqw; flex: none; }
+  .thanks .sign .dot text { display: none; }
+  .thanks .txt { grid-area: 5 / 1 / 9 / 6; align-self: end; }
+  .thanks .links { display: flex; flex-wrap: wrap; gap: 0.6em 1.6em; font-weight: 600; margin-top: 1em; }
+
+  .loading { min-height: 80vh; }
+  .load-error { background: var(--paper); padding: 48px; }
+
+  /* Phones and small tablets: spreads become stacked pages */
+  @media (max-width: 820px) {
+    .deck { padding: 20px 14px 48px; gap: 22px; }
+    .spread { aspect-ratio: auto; display: flex; flex-direction: column; gap: 18px; padding: 28px 22px 32px; }
+    .big { font-size: 15cqw; }
+    .vertical { writing-mode: horizontal-tb; font-size: 15cqw; justify-self: auto; }
+    .num { font-size: 12cqw; }
+    .ph { height: 58cqw; }
+    .pair { height: 46cqw; }
+    .cover .large { height: 80cqw; }
+    .cover .small { display: none; }
+    .dot { width: 22cqw; }
+    .media.empty .dot, .about .lonedot, .goal .lonedot, .outcome .lonedot { width: 30cqw; }
+    .media.empty { padding: 10px 0; }
+    .txt .cols { column-count: 1; }
+    .exp .jobs { grid-template-columns: 1fr; }
+    .concept .caption, .goal .caption, .progress .caption { position: static; }
+    .cover .vertical { order: -1; }
+    .proj .num { order: -1; }
+    .thanks .sign .big { font-size: 17cqw; }
+    .thanks .sign .dot { width: 9cqw; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main class="deck loading" id="deck" aria-busy="true"></main>
+
+<script>
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let dotId = 0;
+
+function dot(text, cls = "") {
+  const id = `ring${++dotId}`;
+  const ring = text ? `<defs><path id="${id}" d="M50,50 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+    <text><textPath href="#${id}">${esc((text + " ").repeat(3).slice(0, 96))}</textPath></text>` : "";
+  return `<div class="dot ${cls}" aria-hidden="true"><svg viewBox="0 0 100 100">${ring}<circle cx="50" cy="50" r="30" fill="var(--red)"/></svg></div>`;
+}
+
+function photo(src, alt, cls = "", extra = "") {
+  if (!src) return "";
+  return `<div class="ph ${cls}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">${extra}</div>`;
+}
+
+function media(p, layout) {
+  if (p.video) {
+    return `<div class="ph media"><video controls preload="metadata" playsinline poster="${esc(p.poster)}"
+      aria-label="${esc(p.name)} demo video"><source src="${esc(p.video)}" type="video/mp4"></video></div>`;
+  }
+  const imgs = [p.image, p.image2].filter(Boolean);
+  if (layout === 1 && imgs.length === 2) {
+    return `<div class="pair media">${photo(imgs[0], `${p.name} screenshot`)}${photo(imgs[1], `${p.name} screenshot`)}</div>`;
+  }
+  if (imgs.length) return photo(imgs[0], `${p.name} screenshot`, "media");
+  return `<div class="media empty">${dot(`${p.name} · ${p.status || "project"} ·`)}</div>`;
+}
+
+function projectSpread(p, i, name) {
+  const layout = i % 4;
+  return `
+  <section class="spread proj l${layout}" aria-label="Project ${i + 1}: ${esc(p.name)}">
+    <div class="meta">${esc(name)}<br>${esc(p.status)}</div>
+    <h2 class="big">${esc(p.name)}</h2>
+    <div class="txt">
+      <p>${esc(p.summary)}</p>
+      ${p.stack ? `<p class="detail"><b>Built with</b> ${esc(p.stack)}</p>` : ""}
+      ${p.link_url ? `<p><a href="${esc(p.link_url)}">${esc(p.link_label || "View project")}</a></p>` : ""}
+    </div>
+    ${media(p, layout)}
+    <p class="num" aria-hidden="true">${i + 1}.</p>
+  </section>`;
+}
+
+function caseStudy(p) {
+  if (!p.concept) return "";
+  const prog = [p.progress_image, p.progress_image2].filter(Boolean);
+  return `
+  <section class="spread concept" aria-label="${esc(p.name)} concept">
+    <p class="caption">${esc(p.name)}</p>
+    <div class="lead">${dot(`${p.name} · concept ·`)}</div>
+    ${photo(p.concept_image, `${p.name} screenshot`)}
+    <h3 class="big">concept</h3>
+    <div class="txt"><div class="cols"><p>${esc(p.concept)}</p></div></div>
+  </section>
+
+  <section class="spread goal" aria-label="${esc(p.name)} goal">
+    <p class="caption">${esc(p.name)}</p>
+    <h3 class="big">goal</h3>
+    ${p.goal_image ? photo(p.goal_image, `${p.name} screenshot`, "", dot("")) : `<div class="lonedot">${dot(`${p.name} · goal ·`)}</div>`}
+    <div class="txt"><p>${esc(p.goal)}</p></div>
+  </section>
+
+  <section class="spread progress" aria-label="${esc(p.name)} progress">
+    <p class="caption">${esc(p.name)}</p>
+    <h3 class="big">progress</h3>
+    <div class="txt"><p>${esc(p.progress)}</p></div>
+    ${prog.length === 2
+      ? `<div class="pair">${photo(prog[0], `${p.name} screenshot`)}${photo(prog[1], `${p.name} screenshot`)}</div>`
+      : prog.length === 1 ? photo(prog[0], `${p.name} screenshot`, "solo") : ""}
+  </section>
+
+  <section class="spread outcome" aria-label="${esc(p.name)} outcome">
+    <h3 class="big vertical">outcome</h3>
+    <p class="caption">${esc(p.name)}</p>
+    <div class="txt"><p>${esc(p.outcome)}</p></div>
+    ${p.outcome_image ? photo(p.outcome_image, `${p.name} screenshot`) : `<div class="lonedot">${dot(`${p.name} · outcome ·`)}</div>`}
+  </section>`;
+}
+
+function render(c) {
+  const p = c.profile;
+  document.title = `${p.name}, applied AI engineer`;
+  const name = `${p.name}, ${p.year}`;
+
+  const projects = c.projects.map((pr, i) => projectSpread(pr, i, name) + caseStudy(pr)).join("");
+
+  const jobs = c.experience.jobs.map((j) => `
+      <div class="txt">
+        <div class="when">${esc(j.when)}</div>
+        <h3>${esc(j.role)}</h3>
+        <p class="org">${esc(j.org)}</p>
+        <p>${esc(j.description)}</p>
+      </div>`).join("");
+  const skills = c.experience.skills.map((s) => `
+      <div class="txt"><h3>${esc(s.title)}</h3><p class="detail">${esc(s.items)}</p></div>`).join("");
+
+  const links = [
+    p.email ? `<a href="mailto:${esc(p.email)}">Email</a>` : "",
+    p.linkedin ? `<a href="${esc(p.linkedin)}">LinkedIn</a>` : "",
+    p.github ? `<a href="${esc(p.github)}">GitHub</a>` : "",
+  ].join("");
+
+  const deck = document.getElementById("deck");
+  deck.classList.remove("loading");
+  deck.removeAttribute("aria-busy");
+  deck.innerHTML = `
+  <section class="spread cover" aria-label="Cover">
+    <div class="meta">${esc(name)}<br>${esc(p.location)}</div>
+    ${photo(p.cover_image_small, "Project screenshot", "small")}
+    ${photo(p.cover_image_large, "Project screenshot", "large", dot(p.ring_text))}
+    <h1 class="big vertical">portfolio</h1>
+    <div class="txt intro"><p><b>${esc(p.name)}</b><br>${esc(p.intro)}</p></div>
+  </section>
+
+  <section class="spread about" aria-label="About me">
+    <h2 class="big">about<br>me</h2>
+    <div class="txt"><div class="cols">${p.about.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div>
+    ${p.about_image ? photo(p.about_image, p.name, "", dot("")) : `<div class="lonedot">${dot(p.ring_text)}</div>`}
+    <div class="meta">${esc(name)}</div>
+  </section>
+
+  ${projects}
+
+  <section class="spread exp" aria-label="Experience">
+    <h2 class="big">experience</h2>
+    <div class="jobs">${jobs}</div>
+    <div class="skills">${skills}</div>
+  </section>
+
+  <section class="spread thanks" id="contact" aria-label="Contact">
+    ${photo(p.about_image, p.name)}
+    <div class="sign"><h2 class="big">${esc(c.contact.heading)}</h2>${dot("")}</div>
+    <div class="txt">
+      <p>${esc(c.contact.text)}</p>
+      <div class="links">${links}</div>
+    </div>
+  </section>`;
+
+  // Videos play in colour, rest in black and white
+  deck.querySelectorAll("video").forEach((v) => {
+    v.addEventListener("play", () => v.classList.add("playing"));
+    v.addEventListener("pause", () => v.classList.remove("playing"));
+  });
+}
+
+fetch("content.json", { cache: "no-cache" })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(() => {
+    const deck = document.getElementById("deck");
+    deck.classList.remove("loading");
+    deck.innerHTML = '<div class="load-error">This page couldn\'t load its content. Refresh to try again.</div>';
+  });
+</script>
+</body>
+</html>

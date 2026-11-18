@@ -1,0 +1,146 @@
+{
+  "profile": {
+    "name": "Fortune Macsamuel",
+    "year": "2026",
+    "location": "Vancouver, BC",
+    "intro": "Applied AI engineer building agents, retrieval systems and the data pipelines underneath them, with guardrails and audit trails built in from the start.",
+    "ring_text": "applied ai engineer · vancouver, bc · ",
+    "cover_image_small": "images/truenorth-guardrail.jpg",
+    "cover_image_large": "images/truenorth-agent.jpg",
+    "about": [
+      "I'm an applied AI engineer in Vancouver. I started in data engineering, so I build both halves of an AI system: the pipelines and data it depends on, and the agents and retrieval that sit on top.",
+      "I care most about AI that can show its work. That means guardrails, citations checked in code, evaluation, and an audit trail for every action, built in from the start rather than bolted on later.",
+      "I hold a BSc in Computer Science from Simon Fraser University and a Diploma in Computer Studies from Langara College."
+    ],
+    "about_image": "",
+    "email": "YOUR_EMAIL",
+    "linkedin": "https://www.linkedin.com/in/YOUR_LINKEDIN",
+    "github": "https://github.com/macsamuel123"
+  },
+  "projects": [
+    {
+      "name": "TrueNorth",
+      "status": "Shipped, deployed on AWS",
+      "summary": "A governed AI financial agent for Canadian accounts. It answers questions about TFSAs, RRSPs and FHSAs and works with a member's own account data, while refusing personal investment advice, quoting only from the CRA's guide, and logging every action it takes.",
+      "stack": "LangGraph, MCP, pgvector, FastAPI, Postgres, Databricks, Docker, Terraform, AWS ECS Fargate, GitHub Actions",
+      "link_label": "Code and write-up",
+      "link_url": "https://github.com/macsamuel123/truenorth",
+      "image": "",
+      "image2": "",
+      "video": "truenorth_demo.mp4",
+      "poster": "truenorth_poster.jpg",
+      "concept": "Financial AI that guesses is a liability. Contribution limits change every year, and a confident wrong answer about a TFSA can cost someone a 1% monthly penalty. TrueNorth is built so every answer traces back to a source document or a tested calculation, never to the model's memory.",
+      "concept_image": "truenorth_poster.jpg",
+      "goal": "Answer Canadians' questions about registered accounts and their own account data, while refusing personal investment advice, quoting only from the CRA's guide, and recording every action for audit, the way a regulated financial company would need.",
+      "goal_image": "",
+      "progress": "A guardrail classifier separates questions about the rules from requests for advice. Retrieval over the CRA guide requires an exact quote for every citation, checked in plain Python. A LangGraph agent calls tools over MCP, and each call masks personal data and writes to an audit log. Underneath, a Databricks medallion pipeline curates contribution limits and Bank of Canada rates, and every push runs tests, builds a container and deploys to AWS with Terraform.",
+      "progress_image": "images/truenorth-guardrail.jpg",
+      "progress_image2": "images/truenorth-audit.jpg",
+      "outcome": "15 of 15 guardrail cases correct, every citation verified against its source, six planted test members checked on every push, and an audit record for every tool call. Asked what happens if you put too much money in a TFSA, it finds the CRA's rules on excess amounts, quotes page 18 exactly and passes verification, even though the question never uses those words.",
+      "outcome_image": "images/truenorth-agent.jpg"
+    },
+    {
+      "name": "SignalHunter",
+      "status": "Private, built for a consultancy's outreach",
+      "summary": "A lead-intelligence agent for a data consultancy. It reads job postings as buying signals, finds the companies most likely to need help right now, and drafts a specific pitch that a person approves before anything is sent.",
+      "stack": "Python, FastAPI, Next.js, PostgreSQL, pgvector, Claude, OpenAI embeddings, APScheduler, Docker",
+      "link_label": "",
+      "link_url": "",
+      "image": "",
+      "image2": "",
+      "video": "",
+      "poster": "",
+      "concept": "Companies announce their problems in their job postings. A company hiring its first data engineer, or migrating to a new data platform, is telling you what it needs before it ever talks to a vendor. SignalHunter treats those postings as buying signals.",
+      "concept_image": "",
+      "goal": "Replace hours of manual prospecting for a small consultancy: find companies with a real, current need, filter out the noise, and put a ready, specific pitch in front of a person for one-click approval.",
+      "goal_image": "",
+      "progress": "It polls four job-board APIs on a schedule. A keyword filter removes recruiters, staffing agencies and large consultancies. Each posting is classified by what it signals, such as a platform migration, real-time data or governance gaps, then scored for data maturity and AI readiness and matched to the most relevant past case studies with pgvector. It finds the right decision-maker through layered contact sources, and Claude drafts a pitch under 150 words. It can also build a tailored pitch deck and a short video pitch.",
+      "progress_image": "",
+      "progress_image2": "",
+      "outcome": "Nothing goes out without a person's approval. Every lead lands in a dashboard pipeline where someone reviews the signal, edits the pitch, and approves or rejects it, so the work shifts from researching companies to reviewing ready drafts. Next: an LLM layer for the noise filter, and an evaluation harness for pitch quality.",
+      "outcome_image": ""
+    },
+    {
+      "name": "Build orchestrator",
+      "status": "Private, in daily use",
+      "summary": "A system that runs my software builds while I'm away from my desk. One model writes the plan and code, a second model reviews it, and I approve each milestone from my phone. Every call is traced in Langfuse, so I can see what each build cost.",
+      "stack": "Python, Claude Agent SDK, Telegram, Langfuse",
+      "link_label": "",
+      "link_url": "",
+      "image": "",
+      "image2": "",
+      "video": "",
+      "poster": "",
+      "concept": "",
+      "concept_image": "",
+      "goal": "",
+      "goal_image": "",
+      "progress": "",
+      "progress_image": "",
+      "progress_image2": "",
+      "outcome": "",
+      "outcome_image": ""
+    },
+    {
+      "name": "TapFlow",
+      "status": "MVP in progress",
+      "summary": "QR self-ordering for venues. Guests scan a code at their table, seat or room, order and pay, and staff see the ticket on a live kitchen display. Payments run through Stripe Connect.",
+      "stack": "TypeScript, Python, Supabase, Stripe Connect",
+      "link_label": "View the code",
+      "link_url": "https://github.com/macsamuel123/tapflow",
+      "image": "",
+      "image2": "",
+      "video": "",
+      "poster": "",
+      "concept": "",
+      "concept_image": "",
+      "goal": "",
+      "goal_image": "",
+      "progress": "",
+      "progress_image": "",
+      "progress_image2": "",
+      "outcome": "",
+      "outcome_image": ""
+    }
+  ],
+  "experience": {
+    "jobs": [
+      {
+        "when": "April 2026 to now",
+        "role": "AI Engineer",
+        "org": "Curate Analytics, Vancouver",
+        "description": "Build AI systems for a data and AI consultancy: retrieval on privately hosted models, agents with human approval steps, and cost reviews for teams running LLMs in production."
+      },
+      {
+        "when": "August 2024 to April 2026",
+        "role": "Data Engineer",
+        "org": "Curate Analytics, Vancouver",
+        "description": "Built data pipelines and analytics on the Microsoft data stack and Databricks."
+      },
+      {
+        "when": "2020 to 2021",
+        "role": "Intern",
+        "org": "NNPC, Kaduna, Nigeria",
+        "description": "Worked at Nigeria's national oil company."
+      }
+    ],
+    "skills": [
+      {
+        "title": "AI systems",
+        "items": "LangGraph, Model Context Protocol, RAG, pgvector, evals, guardrails, Langfuse"
+      },
+      {
+        "title": "Data",
+        "items": "Python, SQL, Databricks, PySpark, Delta Lake, PostgreSQL"
+      },
+      {
+        "title": "Shipping",
+        "items": "FastAPI, Docker, Terraform, AWS, GitHub Actions"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "thank you.",
+    "text": "I'm looking for applied AI engineering roles, in Vancouver or remote. If you're building something that needs AI people can trust, I'd like to hear about it."
+  }
+}
