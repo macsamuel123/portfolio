@@ -132,8 +132,9 @@
   .goal .lonedot { grid-area: 3 / 2 / 8 / 6; place-self: center; width: 16cqw; }
 
   /* Case study: progress */
-  .progress .big { grid-area: 1 / 1 / 3 / 8; }
-  .progress .txt { grid-area: 3 / 1 / 9 / 6; padding-top: 1cqw; }
+  .progress .big { grid-area: 1 / 1 / 3 / 9; }
+  .progress .txt { grid-area: 3 / 1 / 9 / 7; padding-top: 1cqw; }
+  .progress .txt p { font-size: max(13px, 0.98cqw); }
   .progress .pair, .progress .ph.solo { grid-area: 3 / 7 / 8 / 13; }
 
   /* Case study: outcome */
@@ -240,38 +241,19 @@ function projectSpread(p, i, name) {
 }
 
 function caseStudy(p) {
-  if (!p.concept) return "";
+  if (!p.progress) return "";
   const prog = [p.progress_image, p.progress_image2].filter(Boolean);
   return `
-  <section class="spread concept" aria-label="${esc(p.name)} concept">
+  <section class="spread progress" aria-label="${esc(p.name)}: how it works">
     <p class="caption">${esc(p.name)}</p>
-    <div class="lead">${dot(`${p.name} · concept ·`)}</div>
-    ${photo(p.concept_image, `${p.name} screenshot`)}
-    <h3 class="big">concept</h3>
-    <div class="txt"><div class="cols"><p>${esc(p.concept)}</p></div></div>
-  </section>
-
-  <section class="spread goal" aria-label="${esc(p.name)} goal">
-    <p class="caption">${esc(p.name)}</p>
-    <h3 class="big">goal</h3>
-    ${p.goal_image ? photo(p.goal_image, `${p.name} screenshot`, "", dot("")) : `<div class="lonedot">${dot(`${p.name} · goal ·`)}</div>`}
-    <div class="txt"><p>${esc(p.goal)}</p></div>
-  </section>
-
-  <section class="spread progress" aria-label="${esc(p.name)} progress">
-    <p class="caption">${esc(p.name)}</p>
-    <h3 class="big">progress</h3>
-    <div class="txt"><p>${esc(p.progress)}</p></div>
+    <h3 class="big">how it works</h3>
+    <div class="txt">
+      <p>${esc(p.progress)}</p>
+      ${p.outcome ? `<p><b>Result.</b> ${esc(p.outcome)}</p>` : ""}
+    </div>
     ${prog.length === 2
       ? `<div class="pair">${photo(prog[0], `${p.name} screenshot`)}${photo(prog[1], `${p.name} screenshot`)}</div>`
       : prog.length === 1 ? photo(prog[0], `${p.name} screenshot`, "solo") : ""}
-  </section>
-
-  <section class="spread outcome" aria-label="${esc(p.name)} outcome">
-    <h3 class="big vertical">outcome</h3>
-    <p class="caption">${esc(p.name)}</p>
-    <div class="txt"><p>${esc(p.outcome)}</p></div>
-    ${p.outcome_image ? photo(p.outcome_image, `${p.name} screenshot`) : `<div class="lonedot">${dot(`${p.name} · outcome ·`)}</div>`}
   </section>`;
 }
 
