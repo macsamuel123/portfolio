@@ -207,7 +207,7 @@ function photo(src, alt, cls = "", extra = "") {
 function media(p, layout) {
   if (p.video) {
     return `<div class="ph media"><video controls preload="metadata" playsinline poster="${esc(p.poster)}"
-      aria-label="${esc(p.name)} demo video"><source src="${esc(p.video)}" type="video/mp4"></video></div>`;
+      aria-label="${esc(p.name)} demo video"><source src="${esc(p.video)}" type="video/mp4">${p.video_fallback ? `<source src="${esc(p.video_fallback)}" type="video/mp4">` : ""}</video></div>`;
   }
   const imgs = [p.image, p.image2].filter(Boolean);
   if (layout === 1 && imgs.length === 2) {

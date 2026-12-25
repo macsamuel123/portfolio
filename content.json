@@ -27,7 +27,7 @@
       "link_url": "https://github.com/macsamuel123/TrueNorth",
       "image": "",
       "image2": "",
-      "video": "truenorth_demo.mp4",
+      "video": "https://github.com/user-attachments/assets/480aa0d3-8f36-4615-89d1-a26f72ce4dac",
       "poster": "truenorth_poster.jpg",
       "concept": "Financial AI that guesses is a liability. Contribution limits change every year, and a confident wrong answer about a TFSA can cost someone a 1% monthly penalty. TrueNorth is built so every answer traces back to a source document or a tested calculation, never to the model's memory.",
       "concept_image": "truenorth_poster.jpg",
@@ -37,7 +37,8 @@
       "progress_image": "images/truenorth-refusal.jpg",
       "progress_image2": "images/truenorth-audit.jpg",
       "outcome": "Every answer traces to a source document or a tested calculation, and anything unsourced goes to human review with a named reason. Asked what happens if you put too much money in a TFSA, it finds the CRA's rules on excess amounts, quotes page 18 exactly and passes verification, even though the question never uses those words. For an over-contributed member, code writes the 1%-per-month warning and checks it's in the answer.",
-      "outcome_image": ""
+      "outcome_image": "",
+      "video_fallback": "truenorth_demo.mp4"
     },
     {
       "name": "Pitchwire",
