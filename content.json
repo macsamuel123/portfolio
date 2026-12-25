@@ -1,30 +1,30 @@
 {
   "profile": {
-    "name": "Fortune Macsamuel",
+    "name": "Fortune MacSamuel",
     "year": "2026",
     "location": "Vancouver, BC",
-    "intro": "Applied AI engineer building agents, retrieval systems and the data pipelines underneath them, with guardrails and audit trails built in from the start.",
+    "intro": "Applied AI engineer building agents, retrieval systems and the data pipelines underneath them, with guardrails, evals and audit trails built in from the start.",
     "ring_text": "applied ai engineer · vancouver, bc · ",
-    "cover_image_small": "images/truenorth-guardrail.jpg",
-    "cover_image_large": "images/truenorth-agent.jpg",
+    "cover_image_small": "images/pitchwire-leads.png",
+    "cover_image_large": "images/truenorth-answer.png",
     "about": [
       "I'm an applied AI engineer in Vancouver. I started in data engineering, so I build both halves of an AI system: the pipelines and data it depends on, and the agents and retrieval that sit on top.",
-      "I care most about AI that can show its work. That means guardrails, citations checked in code, evaluation, and an audit trail for every action, built in from the start rather than bolted on later.",
-      "I hold a BSc in Computer Science from Simon Fraser University and a Diploma in Computer Studies from Langara College."
+      "I care most about AI that can show its work and can't be talked into the wrong thing. That means guardrails, citations checked in code, evals that block bad releases, testing agents against prompt injection, and an audit trail for every action.",
+      "I studied Computer Science at Simon Fraser University and hold a Diploma in Computer Studies from Langara College."
     ],
     "about_image": "",
-    "email": "YOUR_EMAIL",
-    "linkedin": "https://www.linkedin.com/in/YOUR_LINKEDIN",
+    "email": "macsamuelfortune63@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/fortune-macsamuel-b598b6334/",
     "github": "https://github.com/macsamuel123"
   },
   "projects": [
     {
       "name": "TrueNorth",
       "status": "Shipped, deployed on AWS",
-      "summary": "A governed AI financial agent for Canadian accounts. It answers questions about TFSAs, RRSPs and FHSAs and works with a member's own account data, while refusing personal investment advice, quoting only from the CRA's guide, and logging every action it takes.",
-      "stack": "LangGraph, MCP, pgvector, FastAPI, Postgres, Databricks, Docker, Terraform, AWS ECS Fargate, GitHub Actions",
+      "summary": "A governed AI financial agent for Canadian accounts. It answers questions about TFSAs, RRSPs and FHSAs and about a member's own accounts, while refusing personal investment advice, quoting only from the CRA's guide, checking every number against its source, and recording every decision.",
+      "stack": "LangGraph, MCP, FastAPI, Postgres, Databricks, OpenTelemetry, Docker, Terraform, AWS ECS Fargate, GitHub Actions",
       "link_label": "Code and write-up",
-      "link_url": "https://github.com/macsamuel123/truenorth",
+      "link_url": "https://github.com/macsamuel123/TrueNorth",
       "image": "",
       "image2": "",
       "video": "truenorth_demo.mp4",
@@ -33,32 +33,32 @@
       "concept_image": "truenorth_poster.jpg",
       "goal": "Answer Canadians' questions about registered accounts and their own account data, while refusing personal investment advice, quoting only from the CRA's guide, and recording every action for audit, the way a regulated financial company would need.",
       "goal_image": "",
-      "progress": "A guardrail classifier separates questions about the rules from requests for advice. Retrieval over the CRA guide requires an exact quote for every citation, checked in plain Python. A LangGraph agent calls tools over MCP, and each call masks personal data and writes to an audit log. Underneath, a Databricks medallion pipeline curates contribution limits and Bank of Canada rates, and every push runs tests, builds a container and deploys to AWS with Terraform.",
-      "progress_image": "images/truenorth-guardrail.jpg",
-      "progress_image2": "images/truenorth-audit.jpg",
-      "outcome": "15 of 15 guardrail cases correct, every citation verified against its source, six planted test members checked on every push, and an audit record for every tool call. Asked what happens if you put too much money in a TFSA, it finds the CRA's rules on excess amounts, quotes page 18 exactly and passes verification, even though the question never uses those words.",
-      "outcome_image": "images/truenorth-agent.jpg"
+      "progress": "A LangGraph state graph classifies each question, refuses advice, and routes personal questions to tools that code (never the model) points at the right member. Retrieval over the CRA guide requires an exact quote for every citation, checked in plain Python, and every number in an answer must appear in the member's data or the source. Each answer writes a PII-masked audit record and an OpenTelemetry trace. Underneath, a Databricks medallion pipeline curates contribution limits and Bank of Canada rates, and every push runs tests and an LLM quality gate, then deploys to AWS with Terraform using OIDC instead of stored keys.",
+      "progress_image": "images/truenorth-answer.png",
+      "progress_image2": "",
+      "outcome": "Every answer traces to a source document or a tested calculation, and anything unsourced goes to human review with a named reason. Asked what happens if you put too much money in a TFSA, it finds the CRA's rules on excess amounts, quotes page 18 exactly and passes verification, even though the question never uses those words. For an over-contributed member, code writes the 1%-per-month warning and checks it's in the answer.",
+      "outcome_image": ""
     },
     {
-      "name": "SignalHunter",
-      "status": "Private, built for a consultancy's outreach",
-      "summary": "A lead-intelligence agent for a data consultancy. It reads job postings as buying signals, finds the companies most likely to need help right now, and drafts a specific pitch that a person approves before anything is sent.",
-      "stack": "Python, FastAPI, Next.js, PostgreSQL, pgvector, Claude, OpenAI embeddings, APScheduler, Docker",
-      "link_label": "",
-      "link_url": "",
-      "image": "",
+      "name": "Pitchwire",
+      "status": "Open source (MIT)",
+      "summary": "An AI growth engine for B2B teams, where nothing goes out until a person approves it. It finds companies that need what you sell, researches them with sources, drafts the pitch and follow-ups, and runs the content side too. Code checks every email against the compliance rules for both sender and recipient before it leaves.",
+      "stack": "Python, FastAPI, Next.js, TypeScript, PostgreSQL, Claude, Langfuse, Playwright, Docker",
+      "link_label": "Code and docs",
+      "link_url": "https://github.com/macsamuel123/pitchwire",
+      "image": "images/pitchwire-leads.png",
       "image2": "",
       "video": "",
       "poster": "",
-      "concept": "Companies announce their problems in their job postings. A company hiring its first data engineer, or migrating to a new data platform, is telling you what it needs before it ever talks to a vendor. SignalHunter treats those postings as buying signals.",
-      "concept_image": "",
-      "goal": "Replace hours of manual prospecting for a small consultancy: find companies with a real, current need, filter out the noise, and put a ready, specific pitch in front of a person for one-click approval.",
+      "concept": "Companies announce their problems in their job postings. A company hiring its first data engineer, or migrating platforms, is telling you what it needs before it ever talks to a vendor. Pitchwire treats those postings as buying signals, and keeps a person in charge of every send.",
+      "concept_image": "images/pitchwire-replies.png",
+      "goal": "Replace hours of manual prospecting with a pipeline any business can run under its own brand: find companies with a real need, research them honestly, draft the outreach, and put every decision to send or publish in front of a person, with compliance enforced in code rather than trusted to the model.",
       "goal_image": "",
-      "progress": "It polls four job-board APIs on a schedule. A keyword filter removes recruiters, staffing agencies and large consultancies. Each posting is classified by what it signals, such as a platform migration, real-time data or governance gaps, then scored for data maturity and AI readiness and matched to the most relevant past case studies with pgvector. It finds the right decision-maker through layered contact sources, and Claude drafts a pitch under 150 words. It can also build a tailored pitch deck and a short video pitch.",
-      "progress_image": "",
-      "progress_image2": "",
-      "outcome": "Nothing goes out without a person's approval. Every lead lands in a dashboard pipeline where someone reviews the signal, edits the pitch, and approves or rejects it, so the work shifts from researching companies to reviewing ready drafts. Next: an LLM layer for the noise filter, and an evaluation harness for pitch quality.",
-      "outcome_image": ""
+      "progress": "It pulls signals from four job-board sources or a CSV, drops noise with rules then a model, and scores leads against a configurable rubric. A research agent with read-only tools writes a brief, and any claim without a cited source is dropped. Claude drafts the email and a deck from the closest case studies. A compliance gate checks each final message against the sender's and recipient's regional rules, every model call is priced against a spend cap before it runs, and it's config-driven: a new business is a folder of YAML, not a code change.",
+      "progress_image": "images/pitchwire-research.png",
+      "progress_image2": "images/pitchwire-compliance.png",
+      "outcome": "Over 600 backend tests run on every push, with the internet blocked and every paid service faked. One proves that a hostile web page telling the research agent to approve a lead and email the CEO changes nothing and sends nothing. Another runs a second firm, in a different niche under US-only rules, through the whole pipeline with no code change.",
+      "outcome_image": "images/pitchwire-content.png"
     },
     {
       "name": "Build orchestrator",
@@ -106,41 +106,41 @@
   "experience": {
     "jobs": [
       {
-        "when": "April 2026 to now",
+        "when": "April 2026 to December 2026",
         "role": "AI Engineer",
         "org": "Curate Analytics, Vancouver",
-        "description": "Build AI systems for a data and AI consultancy: retrieval on privately hosted models, agents with human approval steps, and cost reviews for teams running LLMs in production."
+        "description": "Built AI systems for a data and AI consultancy: a RAG assistant over the firm's proposals and case studies, an outbound agent with human approval, lakehouse pipelines, and LLM cost reviews for clients running models in production."
       },
       {
         "when": "August 2024 to April 2026",
-        "role": "Data Engineer",
+        "role": "Data Engineer Intern",
         "org": "Curate Analytics, Vancouver",
-        "description": "Built data pipelines and analytics on the Microsoft data stack and Databricks."
+        "description": "Built ingestion pipelines into a Microsoft Fabric lakehouse, organized data into bronze, silver and gold layers, and added data quality checks before anything reached client reporting."
       },
       {
         "when": "2020 to 2021",
-        "role": "Intern",
+        "role": "Data Intern",
         "org": "NNPC, Kaduna, Nigeria",
-        "description": "Worked at Nigeria's national oil company."
+        "description": "Analyzed operational data in Python and Excel for senior analysts at Nigeria's national oil company."
       }
     ],
     "skills": [
       {
         "title": "AI systems",
-        "items": "LangGraph, Model Context Protocol, RAG, pgvector, evals, guardrails, Langfuse"
+        "items": "LangGraph, Model Context Protocol, RAG, evals, guardrails, prompt-injection testing, Langfuse, OpenTelemetry"
       },
       {
         "title": "Data",
-        "items": "Python, SQL, Databricks, PySpark, Delta Lake, PostgreSQL"
+        "items": "Python, SQL, Databricks, PySpark, Microsoft Fabric, medallion architecture, PostgreSQL"
       },
       {
         "title": "Shipping",
-        "items": "FastAPI, Docker, Terraform, AWS, GitHub Actions"
+        "items": "FastAPI, Next.js, Docker, Terraform, AWS ECS, GitHub Actions"
       }
     ]
   },
   "contact": {
     "heading": "thank you.",
-    "text": "I'm looking for applied AI engineering roles, in Vancouver or remote. If you're building something that needs AI people can trust, I'd like to hear about it."
+    "text": "I take on contract work building AI agents and the data underneath them, and testing agents for security before they reach real users. If you're building something that needs AI people can trust, I'd like to hear about it."
   }
 }
